@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ulang Tahun Mama Cus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #f5d9ff, #c9f4ff);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Styling untuk halaman prank */
+        .prank-screen {
+            text-align: center;
+            background: #0c0c0c;
+            color: #ff4d4d;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .prank-screen::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255, 0, 0, 0.1),
+                rgba(255, 0, 0, 0.1) 1px,
+                transparent 2px,
+                transparent 4px
+            );
+            pointer-events: none;
+        }
+
+        .error-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: glitch 1s infinite;
+        }
+
+        .error-text {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .loading-bar {
+            width: 80%;
+            height: 20px;
+            background: #333;
+            border-radius: 10px;
+            margin: 0 auto 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loading-progress {
+            width: 0%;
+            height: 100%;
+            background: #ff4d4d;
+            border-radius: 10px;
+            transition: width 5s linear;
+        }
+
+        .fix-button {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .fix-button:hover {
+            background: #ff3333;
+            transform: scale(1.05);
+        }
+
+        /* Styling untuk halaman utama */
+        .main-content {
+            display: none;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1s ease;
+            width: 100%;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .birthday-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            color: #d44d8c;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .birthday-subtitle {
+            font-size: 1.5rem;
+            color: #6a4d9e;
+            margin-bottom: 30px;
+        }
+
+        .message-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .birthday-message {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+            text-align: left;
+        }
+
+        .apology {
+            background: rgba(255, 243, 224, 0.9);
+            border-left: 5px solid #ff9900;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            font-style: italic;
+        }
+
+        .family-section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .family-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            color: #d44d8c;
+            margin-bottom: 20px;
+        }
+
+        .family-members {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .family-member {
+            background: linear-gradient(135deg, #d44d8c, #6a4d9e);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            width: 120px;
+            text-align: center;
+        }
+
+        .family-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .interactive-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .interactive-button {
+            background: linear-gradient(135deg, #d44d8c, #6a4d9e);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .interactive-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Game Section */
+        .game-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .game-title {
+            font-size: 1.8rem;
+            color: #d44d8c;
+            margin-bottom: 20px;
+        }
+
+        .game-instruction {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .game-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 2px solid #d44d8c;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .game-button {
+            background: linear-gradient(135deg, #4d87c2, #6a4d9e);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 20px;
+        }
+
+        .game-button:hover {
+            transform: scale(1.05);
+        }
+
+        .game-feedback {
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-height: 30px;
+            margin-top: 15px;
+        }
+
+        .game-success {
+            color: #4CAF50;
+        }
+
+        .game-error {
+            color: #F44336;
+        }
+
+        .cake {
+            font-size: 3rem;
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        footer {
+            margin-top: 40px;
+            color: #6a4d9e;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* Dekorasi */
+        .balloon {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .balloon::before {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        /* Animasi */
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-5px, 5px); }
+            40% { transform: translate(-5px, -5px); }
+            60% { transform: translate(5px, 5px); }
+            80% { transform: translate(5px, -5px); }
+            100% { transform: translate(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Responsivitas */
+        @media (max-width: 768px) {
+            .birthday-title {
+                font-size: 2.5rem;
+            }
+            
+            .birthday-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .interactive-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .interactive-button {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .error-text {
+                font-size: 1.4rem;
+            }
+            
+            .game-title {
+                font-size: 1.5rem;
+            }
+            
+            .family-title {
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .birthday-title {
+                font-size: 2rem;
+            }
+            
+            .birthday-message {
+                font-size: 1rem;
+            }
+            
+            .error-text {
+                font-size: 1.2rem;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .prank-screen, .message-container, .family-section, .game-container {
+                padding: 20px;
+            }
+            
+            .game-input {
+                font-size: 1rem;
+                padding: 12px;
+            }
+            
+            .family-member {
+                width: 100px;
+                padding: 10px;
+            }
+            
+            .family-icon {
+                font-size: 2rem;
+            }
+        }
+
+        /* Touch-friendly improvements */
+        button {
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        button:active {
+            transform: scale(0.95);
+        }
+        
+        .interactive-button, .game-button {
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Halaman Prank -->
+        <div class="prank-screen" id="prankScreen">
+            <div class="error-icon">⚠️</div>
+            <h1 class="error-text">⚠️ Website tidak bisa dibuka karena terlalu banyak cinta yang meledak!</h1>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+            <button class="fix-button" id="fixButton">Coba Perbaiki</button>
+        </div>
+
+        <!-- Halaman Utama -->
+        <div class="main-content" id="mainContent">
+            <div class="header">
+                <h1 class="birthday-title">Selamat Ulang Tahun Mama Cus!</h1>
+                <p class="birthday-subtitle">Merayakan hari spesialmu yang penuh cinta dan kebahagiaan</p>
+            </div>
+
+            <div class="cake">🎂</div>
+
+            <div class="message-container">
+                <p class="birthday-message">
+                    "Untuk Mama Cus, ibu kedua ku yang selalu membantu dan menyayangiku tanpa pamrih. Terima kasih atas segala kebaikan, kasih sayang, dan perhatian yang selalu kau berikan. Keberadaanmu dalam hidupku adalah anugerah yang tak ternilai harganya.
+                    <br><br>
+                    Kami semua - aku, mama, ayah, adek, mbah, dan para kucing - sangat mencintaimu dan berterima kasih atas segala yang telah kau lakukan untuk keluarga kami.
+                </p>
+                
+                <div class="apology">
+                    <p>Maafkan aku karena terlambat satu hari memberikan ucapan ini. Seharusnya ini diberikan kemarin, tanggal 23 Agustus. Meski terlambat, doa dan kasih sayangku tulus untukmu di hari ulang tahunmu.</p>
+                </div>
+            </div>
+
+            <div class="family-section">
+                <h3 class="family-title">Keluarga yang Menyayangimu</h3>
+                <div class="family-members">
+                    <div class="family-member">
+                        <div class="family-icon">👩</div>
+                        <p>Mama</p>
+                    </div>
+                    <div class="family-member">
+                        <div class="family-icon">👨</div>
+                        <p>Ayah</p>
+                    </div>
+                    <div class="family-member">
+                        <div class="family-icon">👧</div>
+                        <p>Adek</p>
+                    </div>
+                    <div class="family-member">
+                        <div class="family-icon">🧓</div>
+                        <p>Mbah</p>
+                    </div>
+                    <div class="family-member">
+                        <div class="family-icon">🐱</div>
+                        <p>Kucing</p>
+                    </div>
+                    <div class="family-member">
+                        <div class="family-icon">❤️</div>
+                        <p>Aku</p>
+                    </div>
+                </div>
+                <p>Kami semua mencintaimu dan berterima kasih atas segala yang telah kamu lakukan!</p>
+            </div>
+
+            <div class="interactive-buttons">
+                <button class="interactive-button" id="hugButton">
+                    <i class="fas fa-heart"></i> Kirim Pelukan Virtual
+                </button>
+                <button class="interactive-button" id="wishButton">
+                    <i class="fas fa-star"></i> Kirim Doa & Harapan
+                </button>
+                <button class="interactive-button" id="memoryButton">
+                    <i class="fas fa-images"></i> Lihat Kenangan Bersama
+                </button>
+            </div>
+
+            <!-- Game Section -->
+            <div class="game-container">
+                <h3 class="game-title">Game Tebak Usia Mama Cus</h3>
+                <p class="game-instruction">Mama Cus lahir pada tahun 1976. Coba tebak usianya sekarang!</p>
+                <input type="number" class="game-input" id="ageGuess" placeholder="Masukkan tebakan usia" min="1" max="100">
+                <button class="game-button" id="guessButton">Tebak Usia</button>
+                <div class="game-feedback" id="gameFeedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Dibuat dengan cinta untuk Mama Cus oleh seseorang yang sangat menyayangimu. <br> @copyright by Insani | SMKN 1</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const prankScreen = document.getElementById('prankScreen');
+            const mainContent = document.getElementById('mainContent');
+            const fixButton = document.getElementById('fixButton');
+            const loadingProgress = document.getElementById('loadingProgress');
+            const hugButton = document.getElementById('hugButton');
+            const wishButton = document.getElementById('wishButton');
+            const memoryButton = document.getElementById('memoryButton');
+            const guessButton = document.getElementById('guessButton');
+            const ageGuessInput = document.getElementById('ageGuess');
+            const gameFeedback = document.getElementById('gameFeedback');
+            
+            // Simulasi loading progress
+            setTimeout(() => {
+                loadingProgress.style.width = '100%';
+            }, 100);
+            
+            // Tampilkan tombol setelah 5 detik
+            setTimeout(() => {
+                fixButton.style.opacity = '1';
+                fixButton.style.transform = 'translateY(0)';
+            }, 5000);
+            
+            // Pindah ke halaman utama saat tombol diklik
+            fixButton.addEventListener('click', () => {
+                prankScreen.style.opacity = '0';
+                setTimeout(() => {
+                    prankScreen.style.display = 'none';
+                    mainContent.style.display = 'block';
+                    setTimeout(() => {
+                        mainContent.style.opacity = '1';
+                        createBalloons(20);
+                        createConfetti(100);
+                    }, 100);
+                }, 500);
+            });
+            
+            // Tombol interaktif
+            hugButton.addEventListener('click', () => {
+                alert('🤗 Pelukan virtual telah dikirim untuk Mama Cus! Semoga harimu menyenangkan!');
+                createHearts(10);
+            });
+            
+            wishButton.addEventListener('click', () => {
+                alert('✨ Doa dan harapan terbaik telah dikirim untuk Mama Cus! Semoga panjang umur, sehat selalu, dan bahagia dunia akhirat!');
+                createStars(10);
+            });
+            
+            memoryButton.addEventListener('click', () => {
+                alert('📸 Sayangnya, album kenangan saat ini tidak dapat diakses. Tapi percayalah, semua kenangan indah bersama Mama Cus tersimpan rapi di hati!');
+            });
+            
+            // Game tebak usia
+            guessButton.addEventListener('click', playAgeGame);
+            ageGuessInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    playAgeGame();
+                }
+            });
+            
+            function playAgeGame() {
+                const currentYear = new Date().getFullYear();
+                const correctAge = currentYear - 1976;
+                const userGuess = parseInt(ageGuessInput.value);
+                
+                if (isNaN(userGuess)) {
+                    gameFeedback.textContent = 'Silakan masukkan angka yang valid!';
+                    gameFeedback.className = 'game-feedback game-error';
+                    return;
+                }
+                
+                if (userGuess === correctAge) {
+                    gameFeedback.textContent = 'Selamat! Tebakan Anda benar! 🎉 Mama Cus berusia ' + correctAge + ' tahun.';
+                    gameFeedback.className = 'game-feedback game-success';
+                    createConfetti(50);
+                } else if (userGuess < correctAge) {
+                    gameFeedback.textContent = 'Tebakan Anda terlalu rendah. Coba lagi!';
+                    gameFeedback.className = 'game-feedback game-error';
+                } else {
+                    gameFeedback.textContent = 'Tebakan Anda terlalu tinggi. Coba lagi!';
+                    gameFeedback.className = 'game-feedback game-error';
+                }
+            }
+            
+            // Fungsi untuk membuat balon
+            function createBalloons(count) {
+                const colors = ['#ff6b6b', '#ff8e8e', '#ffb3c6', '#c9f4ff', '#b5deff', '#d44d8c', '#6a4d9e'];
+                
+                for (let i = 0; i < count; i++) {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'balloon';
+                    balloon.style.left = Math.random() * 100 + 'vw';
+                    balloon.style.animation = `float ${6 + Math.random() * 4}s ease-in-out infinite`;
+                    balloon.style.animationDelay = Math.random() * 5 + 's';
+                    balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    document.body.appendChild(balloon);
+                }
+            }
+            
+            // Fungsi untuk membuat confetti
+            function createConfetti(count) {
+                const colors = ['#ff6b6b', '#ff8e8e', '#ffb3c6', '#c9f4ff', '#b5deff', '#d44d8c', '#6a4d9e'];
+                
+                for (let i = 0; i < count; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = '-10px';
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    confetti.style.animation = `confettiFall ${3 + Math.random() * 4}s linear forwards`;
+                    confetti.style.zIndex = '9999';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Hapus confetti setelah animasi selesai
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 7000);
+                }
+            }
+            
+            // Fungsi untuk membuat hati
+            function createHearts(count) {
+                for (let i = 0; i < count; i++) {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.fontSize = (20 + Math.random() * 20) + 'px';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '100vh';
+                    heart.style.animation = `confettiFall ${3 + Math.random() * 4}s linear forwards`;
+                    heart.style.zIndex = '9999';
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Hapus hati setelah animasi selesai
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 7000);
+                }
+            }
+            
+            // Fungsi untuk membuat bintang
+            function createStars(count) {
+                for (let i = 0; i < count; i++) {
+                    const star = document.createElement('div');
+                    star.innerHTML = '✨';
+                    star.style.position = 'fixed';
+                    star.style.fontSize = (20 + Math.random() * 20) + 'px';
+                    star.style.left = Math.random() * 100 + 'vw';
+                    star.style.top = '100vh';
+                    star.style.animation = `confettiFall ${3 + Math.random() * 4}s linear forwards`;
+                    star.style.zIndex = '9999';
+                    
+                    document.body.appendChild(star);
+                    
+                    // Hapus bintang setelah animasi selesai
+                    setTimeout(() => {
+                        star.remove();
+                    }, 7000);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
